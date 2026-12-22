@@ -1,0 +1,13 @@
+name = "miabloom-ugc-prompt-studio"
+main = "src/worker.js"
+compatibility_date = "2026-12-22"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "miabloom-members"
+database_id = "a30c19e4-c803-4522-bdd1-06bbeef44828"
