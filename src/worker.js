@@ -18,7 +18,7 @@ async function sha256(value) {
 }
 async function passwordHash(password, salt=randomId(16)) {
   const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({name:'PBKDF2', salt:enc.encode(salt), iterations:210000, hash:'SHA-256'}, key, 256);
+  const bits = await crypto.subtle.deriveBits({name:'PBKDF2', salt:enc.encode(salt), iterations:100000, hash:'SHA-256'}, key, 256);
   const hash = Array.from(new Uint8Array(bits), x => x.toString(16).padStart(2,'0')).join('');
   return `${salt}.${hash}`;
 }
