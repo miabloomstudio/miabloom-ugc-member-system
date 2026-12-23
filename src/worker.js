@@ -109,7 +109,7 @@ export default {
     }
     const user=await currentUser(request,env);
     if (!user) return Response.redirect(new URL('/login',url),302);
-    if (url.pathname==='/') return page('/app.html',env);
+    if (url.pathname==='/') return page('/home.html',env);
     if (url.pathname==='/app.html') return page('/app.html',env);
     if (url.pathname==='/admin.html') return user.role==='admin'?page('/admin.html',env):Response.redirect(new URL('/',url),302);
     return page(url.pathname,env);
