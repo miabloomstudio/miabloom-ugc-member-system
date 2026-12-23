@@ -21,3 +21,4 @@ PENTING:
 Jangan pernah membagikan token setup atau password. Konfigurasi ini masih perlu dipasang pada akun Cloudflare pemilik website; membuat paket lokal tidak otomatis mengubah website live.
 
 Catatan: Database ID D1 sudah dimasukkan ke wrangler.toml berdasarkan ID yang diberikan. Jangan mengubah nama binding `DB` atau `ASSETS`.
+Deployment MIABLOOM diperbarui
