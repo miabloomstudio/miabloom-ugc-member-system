@@ -45,13 +45,13 @@ body{background:radial-gradient(circle at 10% 15%,rgba(237,140,172,.10) 0 4px,tr
   <p class="section-subtitle">Pilih salah satu alat kreatif yang ingin kamu gunakan.</p>
 
   <main class="tools">
-    <a class="tool" href="/app.html" data-tool-path="/app.html" role="link" aria-label="Buka UGC Prompt Studio">
+    <a class="tool" href="/app.html">
       <span class="tool-icon">📸</span>
       <span class="tool-title">UGC Prompt Studio</span>
       <span class="tool-desc">Gunakan 1.000 preset prompt UGC untuk membuat visual produk yang natural, estetik, dan profesional.</span>
       <span class="tool-cta">Buka UGC Prompt Studio →</span>
     </a>
-    <a class="tool" href="/master-prompt-generator.html" data-tool-path="/master-prompt-generator.html" role="link" aria-label="Buka Master Prompt Generator">
+    <a class="tool" href="/master-prompt-generator.html">
       <span class="tool-icon">🌸</span>
       <span class="tool-title">Master Prompt Generator</span>
       <span class="tool-desc">Buat master prompt desain yang lucu, rapi, dan siap cetak dengan pilihan pengaturan kreatif MIABLOOM.</span>
@@ -78,20 +78,6 @@ body{background:radial-gradient(circle at 10% 15%,rgba(237,140,172,.10) 0 4px,tr
     info.textContent='Sesi member tidak dapat diperiksa. Muat ulang halaman.';
   }
 })();
-document.querySelectorAll('a.tool[data-tool-path]').forEach(card=>{
-  card.addEventListener('click',event=>{
-    event.preventDefault();
-    const target=card.getAttribute('data-tool-path');
-    if(target) window.location.assign(target);
-  });
-  card.addEventListener('keydown',event=>{
-    if(event.key==='Enter' || event.key===' '){
-      event.preventDefault();
-      const target=card.getAttribute('data-tool-path');
-      if(target) window.location.assign(target);
-    }
-  });
-});
 document.getElementById('logoutBtn').addEventListener('click',async()=>{
   const btn=document.getElementById('logoutBtn');
   btn.disabled=true;btn.textContent='Keluar…';
