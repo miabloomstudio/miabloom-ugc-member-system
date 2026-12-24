@@ -839,9 +839,11 @@ if(pack&&FOTO.length){const n='\n\nREFERENCE PHOTOS: '+FOTO.length+' image(s) at
 </div>
 <script id="miabloom-member-branding-script">
 (function(){
- const $=id=>document.getElementById(id), KEY='miabloom_miabloom-ai-animation-studio_member_brand_v1';
+ const $=id=>document.getElementById(id), KEY='miabloom_promptlab_member_brand_v1';
  const base={name:'MIABLOOM',tag:'MIABLOOM DIGITAL STUDIO',main:'#684632',accent:'#df91a5',bg:'#fff7ee',text:'#4a3429',logo:'',banner:''};
  let brand={...base};
+ const originalText=new WeakMap();
+ const originalTitle=document.title;
  try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)brand={...base,...saved}}catch(e){}
  function fileData(f){return new Promise((ok,no)=>{if(!f)return ok('');if(f.size>5*1024*1024){alert('Maksimal ukuran gambar 5 MB.');return ok(null)}const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
  function paint(){
@@ -855,13 +857,33 @@ if(pack&&FOTO.length){const n='\n\nREFERENCE PHOTOS: '+FOTO.length+' image(s) at
   document.documentElement.style.setProperty('--bg2',brand.bg);
   document.documentElement.style.setProperty('--line',brand.accent);
   document.body.style.backgroundColor=brand.bg;
-  const title=document.querySelector('title');if(title)title.textContent=title.textContent.replace(/MIABLOOM/gi,brand.name);
+  // Terapkan identitas ke teks HTML yang terlihat, bukan hanya menyimpan form.
+  document.title=originalTitle.replace(/MIABLOOM/gi,brand.name);
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode())){
+   const parent=node.parentElement;
+   if(!parent || parent.closest('#mbBrandShade,script,style,noscript'))continue;
+   if(!originalText.has(node))originalText.set(node,node.nodeValue);
+   const original=originalText.get(node);
+   node.nodeValue=original
+    .replace(/MIABLOOM DIGITAL STUDIO/g,brand.tag||'')
+    .replace(/MIABLOOM/g,brand.name);
+  }
   const hero=document.querySelector('.hero img');
   if(hero && brand.banner)hero.src=brand.banner;
   if(hero)hero.alt=brand.name+' Digital Studio';
-  let mark=document.querySelector('.miabloom-footer-mark');
-  if(mark){mark.innerHTML='';if(brand.logo){const im=document.createElement('img');im.src=brand.logo;im.alt='Logo '+brand.name;im.style.cssText='max-width:150px;max-height:65px;object-fit:contain';mark.appendChild(im)}else{mark.textContent=brand.name+' 🌸'}}
-  document.querySelectorAll('.hero').forEach(el=>{el.setAttribute('aria-label',brand.name+' Digital Studio')});
+  const mark=document.querySelector('.miabloom-footer-mark');
+  if(mark){
+   mark.innerHTML='';
+   if(brand.logo){
+    const im=document.createElement('img');im.src=brand.logo;im.alt='Logo '+brand.name;
+    im.style.cssText='max-width:150px;max-height:65px;object-fit:contain';mark.appendChild(im);
+   }else{mark.textContent=brand.name+' 🌸'}
+  }
+  const copy=document.querySelector('footer .copy');
+  if(copy)copy.textContent='© '+brand.name+' 🌸 · Tools Animasi & Video AI';
+  document.querySelectorAll('.hero').forEach(el=>el.setAttribute('aria-label',brand.name+' Digital Studio'));
   try{localStorage.setItem(KEY,JSON.stringify(brand))}catch(e){alert('Penyimpanan browser penuh. Kurangi ukuran logo/banner.')}
  }
  function fill(){
@@ -884,7 +906,7 @@ if(pack&&FOTO.length){const n='\n\nREFERENCE PHOTOS: '+FOTO.length+' image(s) at
   clone.querySelector('head').appendChild(cfg);
   const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=(brand.name||'Brand').replace(/[^a-z0-9_-]+/gi,'_')+'_MIABLOOM AI Animation Studio.html';
+  a.href=url;a.download=(brand.name||'Brand').replace(/[^a-z0-9_-]+/gi,'_')+'_PromptLab.html';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
  function reset(){
